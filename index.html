@@ -3,12 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="cv-facile-release" content="3">
 <meta name="description" content="Créez gratuitement votre CV professionnel, choisissez un modèle et téléchargez votre PDF sans inscription.">
 <title>CV Facile — Créez votre CV gratuitement</title>
 <style>
 :root{--ink:#172b35;--muted:#60717a;--brand:#176b59;--line:#dce5e2;--bg:#f4f7f6;--white:#fff}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #8bcbbb;outline-offset:2px}button{border:1px solid var(--line);border-radius:9px;padding:10px 15px;color:var(--ink);background:#fff;font-weight:650}button:hover{background:#edf5f2}button.primary{color:#fff;background:var(--brand);border-color:var(--brand)}button.primary:hover{background:#125445}.wrap{max-width:1260px;margin:auto;padding:0 28px}.top{background:#fff;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-1px}.logo{background:var(--brand);color:#fff;border-radius:10px;width:36px;height:40px;display:grid;place-items:center;position:relative;font-size:17px;font-weight:800;letter-spacing:-1px}.nav small{color:var(--muted);font-weight:550}.intro{padding:30px 0 23px}.intro h1{font-size:clamp(29px,4vw,40px);margin:0 0 7px;letter-spacing:-1.6px;line-height:1.13}.intro p{margin:0;color:var(--muted)}.layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}.editor,.preview{min-width:0}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 15px;box-shadow:0 2px 6px #203b3205}.panel h2,.preview h2{font-size:18px;margin:0 0 4px;letter-spacing:-.3px}.panel p,.preview p{font-size:13px;color:var(--muted);margin:0 0 16px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.sectionhead h2{margin:0}label{font-size:13px;font-weight:650;display:block;margin:0 0 11px}input,textarea{width:100%;margin-top:5px;border:1px solid #cdd9d5;background:#fbfcfc;border-radius:8px;padding:10px 11px;color:var(--ink);min-height:43px}textarea{resize:vertical;min-height:88px}input::placeholder,textarea::placeholder{color:#87969b;font-weight:400}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.entry{padding-top:15px;border-top:1px solid var(--line);margin-top:13px}.entry:first-child{margin-top:0}.entryhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--muted)}.remove{font-size:12px;padding:6px 9px;color:#a23a3a}.add{font-size:13px;width:100%;margin-top:8px;color:var(--brand)}.preview{position:sticky;top:15px}.previewbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.previewbar h2{margin:0}.previewbar span{font-size:12px;color:var(--muted)}.models{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}.model{padding:9px 5px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;background:#fff}.model[aria-pressed=true]{border:2px solid var(--brand);padding:8px 4px 7px;color:var(--brand);background:#f2faf7}.thumb{width:48px;height:62px;background:white;border:1px solid #d5dedb;border-radius:2px;box-shadow:0 2px 3px #0001;position:relative;overflow:hidden;padding:7px 5px}.thumb:before{content:"";display:block;width:75%;height:4px;background:var(--mini);margin-bottom:4px}.thumb:after{content:"";display:block;width:100%;height:34px;background:repeating-linear-gradient(to bottom,#c6d0cc 0 2px,transparent 2px 6px)}.model[data-model=modern] .thumb{border-top:13px solid var(--mini)}.model[data-model=modern] .thumb:after{height:25px}.model[data-model=elegant] .thumb:before{margin-left:auto;margin-right:auto}.paperframe{border:1px solid #dce5e2;border-radius:12px;background:#e6eeeb;padding:12px;overflow:hidden}.paperholder{width:100%;position:relative;margin:0 auto 12px}.paperholder:last-child{margin-bottom:0}.paper{position:absolute;top:0;left:0;background:#fff;box-shadow:0 3px 12px #172b3524;transform-origin:top left;overflow:hidden}.pdftext{position:absolute;white-space:pre;line-height:1.15;font-family:Arial,sans-serif}.pdfrect{position:absolute}.actions{display:flex;gap:10px;margin-top:12px}.actions button{flex:1}.info{font-size:12px;color:var(--muted);margin:12px 0 0}.notice{margin:14px 0;border:1px solid #cddbd6;background:white;padding:13px;border-radius:10px;font-size:13px;color:var(--muted)}.ad{border:1px dashed #c9d6d1;border-radius:10px;padding:12px;text-align:center;margin:15px 0;color:#7a8a88;font-size:11px;min-height:68px;display:grid;place-items:center}.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.tools button{font-size:12px;padding:8px 11px}.privacy{margin:22px 0 100px;color:var(--muted);font-size:12px}.privacy summary{cursor:pointer;font-weight:700}.mobilebar{display:none}.error{color:#a22c2c;margin:8px 0;font-size:13px}.hidden{display:none!important}.helper{font-size:11px;color:var(--muted);font-weight:400}.colorline{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:12px;color:var(--muted)}.swatch{width:28px;height:28px;padding:0;background:var(--sw);border:2px solid white;box-shadow:0 0 0 1px #ccd7d3;border-radius:50%}.swatch[aria-pressed=true]{box-shadow:0 0 0 2px #172b35}.badge{display:inline-flex;border:1px solid #d4e5e0;background:#eff8f4;border-radius:30px;padding:5px 10px;font-size:12px;color:var(--brand);font-weight:650;margin-bottom:10px}
 @media(max-width:800px){.wrap{padding:0 15px}.nav{min-height:61px}.nav small{font-size:11px}.intro{padding:22px 0 15px}.layout{grid-template-columns:1fr;gap:12px}.preview{position:static}.panel{padding:16px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;gap:9px;background:#fff;padding:10px 15px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -4px 20px #0000000c}.mobilebar button{flex:1;font-size:13px}.privacy{margin-bottom:110px}.paperframe{padding:10px}}
+/* Keep the mobile shortcuts away from the hosting badge at bottom right. */
+@media(max-width:800px){
+body{padding-top:64px}
+.mobilebar{top:0;bottom:auto;left:0;right:0;align-items:center;padding:10px 12px;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 4px 20px #0000000c;gap:7px}
+#mobileActions{display:flex;flex:1;min-width:0;gap:7px}
+#mobileActions button{flex:1;font-size:12px;padding:10px 6px;min-height:43px}
+#menuToggle{flex:0 0 auto;min-height:43px;padding:8px 10px;font-size:12px;color:var(--brand)}
+.mobilebar.is-collapsed{left:auto;right:12px;top:10px;border:0;background:transparent;padding:0;box-shadow:none}
+.mobilebar.is-collapsed #mobileActions{display:none}
+.mobilebar.is-collapsed #menuToggle{background:var(--brand);color:white;box-shadow:0 3px 12px #172b352b;border-radius:22px;border-color:var(--brand);padding:10px 16px}
+.editor,.preview{scroll-margin-top:70px}
+}
+@media print{body{padding-top:0!important}}
+
 @media(max-width:390px){.fields{grid-template-columns:1fr}.nav small{display:none}.wrap{padding:0 12px}.panel{padding:14px}.intro h1{font-size:29px}}
 @media print{body{background:white}.top,.intro,.editor,.previewbar,.models,.colorline,.actions,.info,.ad,.privacy,.mobilebar,.notice,.error{display:none!important}.wrap,.layout,.preview,.paperframe{display:block;width:100%;padding:0;margin:0;position:static;border:0;background:white}.paperholder{width:595.28pt!important;height:841.89pt!important;break-after:page;margin:0!important}.paper{transform:scale(1.333333)!important;box-shadow:none}@page{size:A4;margin:0}}
 </style>
@@ -56,7 +71,7 @@
 <div class="ad" id="ad-slot-footer" aria-label="Emplacement publicitaire inactif">Emplacement publicitaire · Inactif</div>
 <details class="privacy"><summary>Confidentialité et informations sur le service</summary><p>CV Facile fonctionne dans votre navigateur. Vos saisies sont conservées localement sur cet appareil lorsque le navigateur l’autorise. Aucun compte n’est nécessaire et le site n’envoie pas vos informations de CV à un serveur. Le PDF est créé directement sur votre appareil. Utilisez « Tout effacer » pour supprimer le brouillon local. Aucun service publicitaire ni outil de suivi n’est actif dans cette version.</p><p>L’hébergeur du site peut traiter des données techniques de connexion selon ses propres conditions.</p></details>
 </main>
-<div class="mobilebar"><button id="jump" type="button">Voir mon CV</button><button class="primary" data-download type="button">Télécharger PDF</button></div>
+<div class="mobilebar" id="mobileMenu"><div id="mobileActions"><button id="jump" type="button">Voir mon CV</button><button class="primary" data-download type="button">Télécharger PDF</button></div><button id="menuToggle" type="button" aria-controls="mobileActions" aria-expanded="true">Réduire</button></div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
@@ -120,6 +135,24 @@ $$('[data-download]').forEach(b=>b.onclick=download);
 $('#jump').onclick=()=>{const target=$('#preview');if(target.getBoundingClientRect().top<80&&target.getBoundingClientRect().bottom>80){$('#editor').scrollIntoView({behavior:'smooth'})}else{target.scrollIntoView({behavior:'smooth'})}};
 window.addEventListener('scroll',()=>{$('#jump').textContent=$('#preview').getBoundingClientRect().top<80?'Modifier le CV':'Voir mon CV'},{passive:true});
 bindFields();entries();update();if(window.ResizeObserver)new ResizeObserver(rescale).observe($('#paperframe'));else window.addEventListener('resize',rescale);
+const mobileMenu=$('#mobileMenu'), menuToggle=$('#menuToggle');
+function setMenuCollapsed(collapsed){
+  mobileMenu.classList.toggle('is-collapsed',collapsed);
+  menuToggle.textContent=collapsed?'☰ Menu CV':'Réduire';
+  menuToggle.setAttribute('aria-expanded',String(!collapsed));
+}
+let introMenuTimer=setTimeout(()=>{
+  if(!mobileMenu.contains(document.activeElement))setMenuCollapsed(true);
+},3000);
+menuToggle.addEventListener('click',()=>{
+  clearTimeout(introMenuTimer);
+  setMenuCollapsed(!mobileMenu.classList.contains('is-collapsed'));
+});
+$('#mobileActions').addEventListener('click',()=>{
+  clearTimeout(introMenuTimer);
+  setMenuCollapsed(true);
+  if(mobileMenu.contains(document.activeElement))menuToggle.focus({preventScroll:true});
+});
 </script>
 </body>
 </html>
