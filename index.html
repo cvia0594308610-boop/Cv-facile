@@ -87,10 +87,11 @@ body{padding-top:64px}
 .app-logo{border-radius:10px;display:block;flex:none}.install-app{background:#176b59;color:#fff;border:1px solid #176b59;border-radius:8px;padding:9px 10px;font-size:12px;white-space:nowrap;min-height:40px}.install-app:hover{background:#125445}.install-app[hidden]{display:none!important}.pwa-note{font-size:13px;color:var(--muted);margin:0 0 10px}.pwa-note:empty{display:none}@media print{.install-app,.pwa-note{display:none!important}}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5263816509714007"
      crossorigin="anonymous"></script>
-</head>
+<style>#cloudBar{position:sticky;top:0;z-index:15;background:#e6f4ee;padding:10px 14px;border:1px solid #bddcd0;border-radius:12px;margin:12px 0;color:#155a4a;font-size:14px}#cloudBar button{padding:7px 10px;margin:3px 4px}#cloudBar a{color:inherit;font-weight:650}#cloudBar[hidden],#cloudBar button[hidden]{display:none!important}@media print{#cloudBar{display:none!important}}</style></head>
 <body>
 <header class="top"><div class="wrap nav"><div class="brand"><img class="app-logo" src="/icon-192.png" width="40" height="40" alt=""> CV Facile</div><nav class="navlinks" aria-label="Services"><a href="/" aria-current="page">Créer un CV</a><a href="/lettre-motivation.html">Lettre de motivation</a><a href="/compte.html">Mon compte</a><button type="button" class="install-app" data-pwa-install>Installer l’application</button></nav><small>Sans compte · Gratuit</small></div></header>
 <main class="wrap">
+<div id="cloudBar" hidden><span id="cloudStatus" role="status" aria-live="polite"></span> <button id="retryCloud" hidden>Réessayer</button><button id="useGuest" hidden>Reprendre le brouillon de cet appareil</button><button id="useServer" hidden>Ouvrir la version en ligne</button><button id="useMine" hidden>Garder mes modifications</button></div>
 <section class="intro"><h1>Créez votre CV gratuitement</h1><p>15 modèles professionnels à personnaliser, sans inscription. Téléchargez votre CV en PDF depuis votre téléphone ou votre ordinateur.</p></section>
 <p class="pwa-note" data-pwa-message role="status" aria-live="polite"></p><div class="layout">
 <section class="editor" id="editor" aria-label="Formulaire de CV">
@@ -208,12 +209,17 @@ const presets={
  creative:{model:'editorial',color:'#84594c',font:'sans',hint:'Présentez vos projets, logiciels de création et votre portfolio. Mettez en avant vos réalisations.'},
  student:{model:'graduate',color:'#176b59',font:'sans',hint:'Valorisez la formation, les stages, les projets scolaires, le bénévolat et les compétences transférables.'}
 };
-let state=empty();
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){for(const k of Object.keys(state)){if(typeof state[k]==='string'&&typeof saved[k]==='string')state[k]=saved[k].slice(0,1800);if(Array.isArray(state[k])&&Array.isArray(saved[k]))state[k]=saved[k].slice(0,25).map(e=>Object.fromEntries(Object.keys(blankEntry()).map(x=>[x,typeof e?.[x]==='string'?e[x].slice(0,1800):''])));}}}catch{}
+let state=empty(),cloudMode=false;
+try{cloudMode=!!sessionStorage.getItem('cvfacile-auth-v3')}catch{}
+function readDraft(saved){
+state=empty();
+if(saved){for(const k of Object.keys(state)){if(typeof state[k]==='string'&&typeof saved[k]==='string')state[k]=saved[k].slice(0,1800);if(Array.isArray(state[k])&&Array.isArray(saved[k]))state[k]=saved[k].slice(0,25).map(e=>Object.fromEntries(Object.keys(blankEntry()).map(x=>[x,typeof e?.[x]==='string'?e[x].slice(0,1800):''])));}}
 if(!/^#[0-9a-f]{6}$/i.test(state.color))state.color=colors[0];state.photo='';if(!models.includes(state.model))state.model=models[0];if(!Object.hasOwn(fonts,state.font))state.font='sans';if(!Object.hasOwn(presets,state.sector))state.sector='general';
+}
+if(!cloudMode)try{readDraft(JSON.parse(localStorage.getItem(KEY)||'null'))}catch{}
 const SAVE_KEY='cv-facile-save-draft';
-let allowSave=true;try{allowSave=localStorage.getItem(SAVE_KEY)!=='off';if(!allowSave){state=empty();localStorage.removeItem(KEY)}}catch{}
-function save(){try{if(allowSave){const {photo,...draft}=state;localStorage.setItem(KEY,JSON.stringify(draft))}else localStorage.removeItem(KEY)}catch{}}
+let allowSave=true;if(!cloudMode)try{allowSave=localStorage.getItem(SAVE_KEY)!=='off';if(!allowSave){state=empty();localStorage.removeItem(KEY)}}catch{}
+let scheduleCloud=()=>{};function save(){if(cloudMode){scheduleCloud();return}try{if(allowSave){const {photo,...draft}=state;localStorage.setItem(KEY,JSON.stringify(draft))}else localStorage.removeItem(KEY)}catch{}}
 
 function bindFields(){$$('[data-field]').forEach(el=>{el.value=state[el.dataset.field];el.oninput=()=>{state[el.dataset.field]=el.value;update()}})}
 function entryInput(group,i,key,label,placeholder,area=false){const wrap=document.createElement('label');wrap.textContent=label;if(area||key==='title')wrap.className='full';const input=document.createElement(area?'textarea':'input');input.placeholder=placeholder;input.maxLength=area?1800:150;input.value=state[group][i][key];input.addEventListener('input',()=>{state[group][i][key]=input.value;update()});wrap.append(input);return wrap}
@@ -233,7 +239,7 @@ function shareUrl(){const u=new URL(location.href);u.search='';u.hash='';return 
 async function copySite(){const url=shareUrl();try{await navigator.clipboard.writeText(url);say('Lien du site copié !');$('#copyLink').textContent='Lien copié !';setTimeout(()=>$('#copyLink').textContent='Copier le lien',2500)}catch{prompt('Copiez le lien de CV Facile :',url)}}
 $('#copyLink').onclick=copySite;
 $('#share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'CV Facile',text:'Crée ton CV gratuitement, sans inscription.',url:shareUrl()})}catch(e){if(e.name!=='AbortError')await copySite()}}else await copySite()};
-$('#reset').onclick=()=>{if(confirm('Effacer toutes les informations de ce CV ?')){photoGeneration++;state=empty();$('#photoInput').value='';bindFields();entries();update();say('Brouillon effacé.')}};
+$('#reset').onclick=()=>{if(confirm(cloudMode?'Vider le CV et enregistrer ce changement dans votre compte ?':'Effacer toutes les informations de ce CV ?')){photoGeneration++;state=empty();$('#photoInput').value='';bindFields();entries();update();say('Brouillon effacé.')}};
 $('#sample').onclick=()=>{if(hasContent()&&!confirm('Remplacer vos informations par un exemple fictif ?'))return;photoGeneration++;$('#photoInput').value='';state={...empty(),model:state.model,color:state.color,font:state.font,sector:state.sector,cvLang:state.cvLang,cvOrder:state.cvOrder,cvDensity:state.cvDensity,first:'Camille',last:'Martin',job:'Assistante administrative',email:'camille.martin@example.com',phone:'06 00 00 00 00',city:'Lille',profile:'Organisée et rigoureuse, je mets mon sens du service et mes compétences administratives au profit d’une équipe dynamique.',experience:[{title:'Assistante administrative',place:'Entreprise Horizon, Lille',date:'2022 – 2025',description:'Gestion des dossiers et suivi des demandes clients.\nOrganisation des rendez-vous et mise à jour des tableaux de bord.'},{title:'Employée polyvalente',place:'Commerce local, Lille',date:'2020 – 2022',description:'Accueil du public, mise en rayon et suivi des stocks.'}],education:[{title:'BTS Support à l’action managériale',place:'Lycée de Lille',date:'2018 – 2020',description:''}],skills:'Organisation, Microsoft Office, accueil client, travail en équipe',languages:'Français : langue maternelle, Anglais : B1',interests:'Lecture, randonnée'};bindFields();entries();update();say('Exemple fictif chargé. Vous pouvez tout modifier.')};
 const W=595.28,H=841.89,M=44;
 const ctx=document.createElement('canvas').getContext('2d');
@@ -469,5 +475,21 @@ $('#mobileActions').addEventListener('click',()=>{
   if(mobileMenu.contains(document.activeElement))menuToggle.focus({preventScroll:true});
 });
 </script>
-</body>
+<script>
+if(cloudMode){
+  $('#cloudBar').hidden=false;
+  $('#cloudStatus').textContent='Ouverture de votre CV…';
+  $('.layout').inert=true;$('#mobileMenu').inert=true;
+  $('.intro h1').textContent='Mon CV';
+  $('.intro p').textContent='Sauvegarde automatique dans votre compte, sans la photo ni le PDF.';
+  $('.nav small').textContent='Compte gratuit';
+  $('#saveDraft').closest('label').nextElementSibling.hidden=true;
+  $('#saveDraft').closest('label').hidden=true;
+  $('#retryCloud').onclick=()=>location.reload();
+  const fail=()=>{$('#cloudStatus').textContent='Connexion indisponible. Votre CV en ligne reste intact.';$('#retryCloud').hidden=false};
+  function loadCloudScript(src,done){const tag=document.createElement('script');tag.src=src;tag.onerror=fail;tag.onload=done;document.head.append(tag)}
+  loadCloudScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1',()=>loadCloudScript('/synchro.js?v=3',()=>{}));
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script></body>
 </html>
