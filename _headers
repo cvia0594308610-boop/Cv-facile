@@ -6,3 +6,13 @@
   Cache-Control: no-cache
 /pwa.js
   Cache-Control: no-cache
+
+/compte.html
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self'; connect-src https://bkyvlishboxyofxxftih.supabase.co; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+/compte.js
+  Cache-Control: no-cache
+/compte.css
+  Cache-Control: no-cache

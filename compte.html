@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#176b59"><title>Mon compte | CV Facile</title><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/compte.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script defer src="/compte.js"></script>
+</head><body>
+<header><nav><a class="brand" href="/"><img src="/icon-192.png" width="38" height="38" alt="">CV Facile</a><a href="/">Créer un CV</a><a href="/lettre-motivation.html">Lettre de motivation</a></nav></header>
+<main><div class="intro"><span class="tag">Accès test</span><h1>Mon espace CV</h1><p>Retrouvez votre brouillon sur un autre appareil. La création et le téléchargement de CV restent gratuits, même sans compte.</p></div>
+<section class="panel" id="auth" hidden><h2 id="form-title">Se connecter</h2><p class="notice">Les comptes sont en phase de test. L'inscription et les e-mails de confirmation sont pour l'instant réservés à l'équipe CV Facile.</p>
+<div class="tabs"><button class="tab active" id="login-tab" type="button" aria-pressed="true">Connexion</button><button class="tab" id="signup-tab" type="button" aria-pressed="false">Inscription test</button></div>
+<form id="auth-form"><label>Adresse e-mail<input id="email" type="email" autocomplete="email" required maxlength="254"></label><label>Mot de passe<input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label><button class="primary" id="submit" type="submit">Se connecter</button></form>
+<button class="link-button" id="forgot" type="button">Mot de passe oublié ?</button>
+<p class="muted">Google, Microsoft, Apple et Facebook : en préparation.</p>
+<a class="secondary" href="/">Continuer sans compte</a></section>
+<section class="panel" id="recovery" hidden><h2>Nouveau mot de passe</h2><form id="recovery-form"><label>Nouveau mot de passe<input id="new-password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><button class="primary" type="submit">Enregistrer le mot de passe</button></form></section>
+<section class="panel" id="account" hidden><div class="account-head"><div><h2>Mon compte</h2><p id="identity" class="muted"></p></div><button id="logout" type="button">Déconnexion</button></div>
+<div class="backup"><h3>Mon CV sauvegardé</h3><p id="remote-info">Vérification de la sauvegarde…</p><p class="muted">Une copie de votre brouillon CV, sans photo ni PDF. Rien n'est envoyé automatiquement.</p><p id="local-info"></p><button id="save" class="primary" type="button">Sauvegarder mon brouillon local en ligne</button><button id="restore" type="button" disabled>Restaurer sur cet appareil</button><button id="delete" class="danger" type="button" disabled>Supprimer la copie en ligne</button></div>
+<a class="secondary" href="/">Retour au générateur</a><p class="muted">Par sécurité, cette session se termine lorsque vous quittez ou rechargez cette page. Sur un appareil partagé, pensez aussi à effacer le brouillon local.</p></section>
+<p id="status" role="status" aria-live="polite">Connexion au service…</p>
+<noscript><p>Activez JavaScript pour accéder à l'espace compte. Vous pouvez toujours créer un CV sans compte.</p></noscript>
+<footer><a href="/confidentialite.html">Confidentialité</a> · <a href="/">CV Facile</a></footer></main>
+</body></html>
