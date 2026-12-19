@@ -1,6 +1,6 @@
 /* Cache des fichiers publics uniquement. Aucun CV, PDF, formulaire ou ressource publicitaire n'est mis en cache. */
 'use strict';
-const CACHE='cv-facile-pwa-v3';
+const CACHE='cv-facile-pwa-v4';
 const PUBLIC=['/','/index.html','/lettre-motivation.html','/cv-industrie.html','/cv-commerce.html','/cv-etudiant.html','/cv-logistique.html','/confidentialite.html','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable-512.png','/audience.js','/pwa.js','/offline.html'];
 const PUBLIC_SET=new Set(PUBLIC);
 const keyFor=pathname=>pathname==='/index.html'?'/':pathname;

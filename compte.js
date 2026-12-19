@@ -17,7 +17,7 @@
     return 'Impossible de terminer cette action. Vérifiez votre connexion et réessayez.';
   };
   function refreshButtons(){
-    $('delete').disabled=busy||!remote||!session; $('logout').disabled=busy;
+    $('delete').disabled=busy||!remote||!session; $('logout').disabled=busy; $('google-login').disabled=busy;
   }
   function render(){
     $('auth').hidden=!!session||recovering; $('account').hidden=!session||recovering; $('recovery').hidden=!recovering;
@@ -78,7 +78,7 @@
     if(denied){sessionStorage.removeItem('cv-google');history.replaceState(null,'','/compte.html');}
     $('google-login').onclick=()=>location.assign('/compte.html?login=google');
     fetch(URL+'/auth/v1/settings',{headers:{apikey:PUBLIC_KEY},cache:'no-store'})
-      .then(r=>r.ok?r.json():null).then(cfg=>{$('google-option').hidden=cfg?.external?.google!==true}).catch(()=>{});
+      .then(r=>r.ok?r.json():null).then(cfg=>{const enabled=cfg?.external?.google===true;$('google-option').hidden=!enabled;$('provider-note').textContent=enabled?'Microsoft, Apple et Facebook restent en préparation.':'Google et les autres connexions sont en cours de configuration.'}).catch(()=>{});
     client.auth.onAuthStateChange((event,next)=>{
       session=next; if(event==='PASSWORD_RECOVERY')recovering=true; if(event==='SIGNED_OUT'){recovering=false;remote=null;}
       render();
