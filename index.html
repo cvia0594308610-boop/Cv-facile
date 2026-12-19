@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="fr">
-<head><script src="/audience.js"></script>
+<head><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="/pwa.js" defer></script>
+<script src="/audience.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="cv-facile-release" content="8">
+<meta name="cv-facile-release" content="9">
 <meta name="description" content="Créez un CV gratuit en PDF sans inscription : 15 modèles personnalisables, conseils par métier, aperçu en direct et téléchargement sur téléphone ou ordinateur.">
 <title>Créer un CV gratuit en PDF sans inscription | CV Facile</title>
 <link rel="canonical" href="https://cv-facile01.netlify.app/">
@@ -78,15 +84,15 @@ body{padding-top:64px}
 .colorline input[type=color]{width:40px;height:35px;min-height:35px;padding:3px;margin:0}.colorline .swatch{flex:none}
 @media(max-width:800px){.top .nav{flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}.navlinks{gap:10px}.navlinks a{font-size:12px}.nav small{display:none}}
 @media print{.progress-card,.privacy-actions,.quicklink{display:none!important}}
-</style>
+.app-logo{border-radius:10px;display:block;flex:none}.install-app{background:#176b59;color:#fff;border:1px solid #176b59;border-radius:8px;padding:9px 10px;font-size:12px;white-space:nowrap;min-height:40px}.install-app:hover{background:#125445}.install-app[hidden]{display:none!important}.pwa-note{font-size:13px;color:var(--muted);margin:0 0 10px}.pwa-note:empty{display:none}@media print{.install-app,.pwa-note{display:none!important}}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5263816509714007"
      crossorigin="anonymous"></script>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand"><div class="logo" aria-hidden="true">CV</div> CV Facile</div><nav class="navlinks" aria-label="Services"><a href="/" aria-current="page">Créer un CV</a><a href="/lettre-motivation.html">Lettre de motivation</a></nav><small>Sans compte · Gratuit</small></div></header>
+<header class="top"><div class="wrap nav"><div class="brand"><img class="app-logo" src="/icon-192.png" width="40" height="40" alt=""> CV Facile</div><nav class="navlinks" aria-label="Services"><a href="/" aria-current="page">Créer un CV</a><a href="/lettre-motivation.html">Lettre de motivation</a><button type="button" class="install-app" data-pwa-install>Installer l’application</button></nav><small>Sans compte · Gratuit</small></div></header>
 <main class="wrap">
 <section class="intro"><h1>Créez votre CV gratuitement</h1><p>15 modèles professionnels à personnaliser, sans inscription. Téléchargez votre CV en PDF depuis votre téléphone ou votre ordinateur.</p></section>
-<div class="layout">
+<p class="pwa-note" data-pwa-message role="status" aria-live="polite"></p><div class="layout">
 <section class="editor" id="editor" aria-label="Formulaire de CV">
 <div class="progress-card"><div class="progress-top"><span>Votre CV est complété à</span><strong id="scoreValue">0 %</strong></div><progress id="scoreBar" max="100" value="0"></progress><p id="scoreTip">Ajoutez vos coordonnées pour commencer.</p></div>
 <div class="tools"><button id="styleJump" type="button">Choisir mon style</button><button id="sample" type="button">Essayer un exemple</button><button id="reset" type="button">Tout effacer</button></div>
