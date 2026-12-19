@@ -62,5 +62,5 @@ function letterPages(text){
  for(const part of text.split('\n')){if(!part.trim()){y+=8;continue}const bold=part.startsWith('Objet :');for(const line of wrap(part,11.5,available,bold)){if(y+18>H-52){p=[];pages.push(p);y=52}p.push({type:'text',x:margin,y,s:line,size:11.5,bold,color:'#172b35'});y+=17}}
  return pages;
 }
-$('#download').onclick=()=>{const text=val('text');if(!text){notice('Générez ou rédigez une lettre.');return}try{const url=URL.createObjectURL(pdf(letterPages(text))),a=document.createElement('a');a.href=url;a.download='Lettre-de-motivation.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);notice('Lettre PDF créée. Retrouvez-la dans vos téléchargements.')}catch{notice('Impossible de créer le PDF. Réessayez dans Chrome.')}};
+$('#download').onclick=()=>{const text=val('text');if(!text){notice('Générez ou rédigez une lettre.');return}try{const url=URL.createObjectURL(pdf(letterPages(text))),a=document.createElement('a');a.href=url;a.download='Lettre-de-motivation.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);notice('Lettre PDF créée. Retrouvez-la dans vos téléchargements.');window.cvUsageSignal?.('letter_pdf')}catch{notice('Impossible de créer le PDF. Réessayez dans Chrome.')}};
 </script></body></html>
