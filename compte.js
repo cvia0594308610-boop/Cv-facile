@@ -53,12 +53,37 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
   if(!window.supabase?.createClient){status('Le service de connexion n’a pas pu être chargé. Vous pouvez continuer sans compte.',true);return;}
   try{
-    client=window.supabase.createClient(URL,PUBLIC_KEY,{auth:{persistSession:true,storage:sessionStorage,storageKey,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+    const params=new URLSearchParams(location.search);
+    const startGoogle=params.get('login')==='google';
+    const callback=params.has('code')&&sessionStorage.getItem('cv-google')==='pending';
+    const denied=params.has('error')||new URLSearchParams(location.hash.slice(1)).has('error');
+    client=window.supabase.createClient(URL,PUBLIC_KEY,{auth:{persistSession:true,storage:sessionStorage,storageKey,autoRefreshToken:true,detectSessionInUrl:!callback&&!startGoogle,flowType:(startGoogle||callback)?'pkce':'implicit'}});
+    if(startGoogle||callback){
+      history.replaceState(null,'','/compte.html');
+      (async()=>{
+        try{
+          if(startGoogle){
+            sessionStorage.setItem('cv-google','pending');
+            const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:RETURN,queryParams:{prompt:'select_account'}}});
+            if(error)throw error;
+          }else{
+            const {data,error}=await client.auth.exchangeCodeForSession(params.get('code'));
+            if(error||!data.session)throw error||Error();
+            sessionStorage.removeItem('cv-google');location.replace('/');
+          }
+        }catch{sessionStorage.removeItem('cv-google');location.replace('/compte.html?error=google');}
+      })();
+      return;
+    }
+    if(denied){sessionStorage.removeItem('cv-google');history.replaceState(null,'','/compte.html');}
+    $('google-login').onclick=()=>location.assign('/compte.html?login=google');
+    fetch(URL+'/auth/v1/settings',{headers:{apikey:PUBLIC_KEY},cache:'no-store'})
+      .then(r=>r.ok?r.json():null).then(cfg=>{$('google-option').hidden=cfg?.external?.google!==true}).catch(()=>{});
     client.auth.onAuthStateChange((event,next)=>{
       session=next; if(event==='PASSWORD_RECOVERY')recovering=true; if(event==='SIGNED_OUT'){recovering=false;remote=null;}
       render();
       if(next&&!recovering&&event!=='TOKEN_REFRESHED')setTimeout(()=>loadRemote().catch(e=>status(msg(e),true)),0);
-      if(event==='INITIAL_SESSION')status(next?'Vous êtes connecté.':'');
+      if(event==='INITIAL_SESSION')status(denied?'Connexion interrompue. Réessayez ou utilisez votre adresse e-mail.':next?'Vous êtes connecté.':'',denied);
     });
   }catch{status('Le service de connexion est momentanément indisponible.',true);}
 })();

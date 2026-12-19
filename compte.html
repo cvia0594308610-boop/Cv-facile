@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#176b59"><title>Mon compte | CV Facile</title><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/compte.css">
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script defer src="/compte.js?v=3"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script defer src="/compte.js?v=4"></script>
 </head><body>
 <header><nav><a class="brand" href="/"><img src="/icon-192.png" width="38" height="38" alt="">CV Facile</a><a href="/">Créer un CV</a><a href="/lettre-motivation.html">Lettre de motivation</a></nav></header>
 <main><div class="intro"><span class="tag">Accès test</span><h1>Mon espace CV</h1><p>Connectez-vous pour reprendre votre CV. Vos modifications seront enregistrées automatiquement dans votre compte, sans la photo ni le PDF.</p></div>
-<section class="panel" id="auth" hidden><h2 id="form-title">Se connecter</h2><p class="notice">Les comptes sont en phase de test. L'inscription et les e-mails de confirmation sont pour l'instant réservés à l'équipe CV Facile.</p>
+<section class="panel" id="auth" hidden><h2 id="form-title">Se connecter</h2><p class="notice">Les inscriptions par e-mail et les e-mails de confirmation sont pour l'instant réservés à l'équipe CV Facile.</p>
+<div id="google-option" hidden><button type="button" class="secondary" id="google-login">Continuer avec Google</button><p class="muted">ou par e-mail</p></div>
 <div class="tabs"><button class="tab active" id="login-tab" type="button" aria-pressed="true">Connexion</button><button class="tab" id="signup-tab" type="button" aria-pressed="false">Inscription test</button></div>
 <form id="auth-form"><label>Adresse e-mail<input id="email" type="email" autocomplete="email" required maxlength="254"></label><label>Mot de passe<input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label><button class="primary" id="submit" type="submit">Se connecter</button></form>
 <button class="link-button" id="forgot" type="button">Mot de passe oublié ?</button>
-<p class="muted">Google, Microsoft, Apple et Facebook : en préparation.</p>
+<p class="muted">Microsoft, Apple et Facebook restent en préparation.</p>
 <a class="secondary" href="/">Continuer sans compte</a></section>
 <section class="panel" id="recovery" hidden><h2>Nouveau mot de passe</h2><form id="recovery-form"><label>Nouveau mot de passe<input id="new-password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><button class="primary" type="submit">Enregistrer le mot de passe</button></form></section>
 <section class="panel" id="account" hidden><div class="account-head"><div><h2>Mon compte</h2><p id="identity" class="muted"></p></div><button id="logout" type="button">Déconnexion</button></div>
